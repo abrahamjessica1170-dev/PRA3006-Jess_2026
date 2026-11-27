@@ -5,9 +5,6 @@ Jessica Abraham
 Contact:
 j.abraham@student.maastrichtuniversity.nl
 
-Description 
-This is a website design project for Programming in the life scienes PRA3006 
-
 1. Research Question:
 Which genes and biological pathways are shared between breast cancer and ovarian cancer, and which are unique to each?
 
@@ -39,3 +36,24 @@ shared = 6 genes
 6 shared genes fall into two areas 
 - DNA repair 
 - Growth signalling 
+
+
+
+How the webpage works 
+1. two queries fetch all the genes of the breast and ovarian cancer group 
+2. Javascript put each list in a map ( gene ID -> name) and sorts the genes into only breast 
+shared and only ovaria. Genes are comapred by Wikidata 
+3. The three counts are written into the Venn diagram and are calculated live 
+4. By clicking a region its genes appear as buttons underneath 
+5. Another query is sent with that genes ID and the genes pathways are listed each linking to wikidata
+
+
+
+
+Limitations 
+- Wikidata is incomplete : no shared genes were recorded between endometriosis a
+and ovarian cancer although literature links genes such as ARID1A to both 
+- Synonym names: results depend on which disease items are included in each grouo 
+- Hub genes: AKT1 alone appears in over 100 pathway so counting pathways without 
+a minimum gene threshold is misleading.
+
