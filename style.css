@@ -1,20 +1,23 @@
 /* How the page looks */
 
 :root {
-    --main: #8e3b6b; /* depp pink*/
+    --main: #8e3b6b; /* deep pink*/
     --light: #f7eef3; /* pale pink*/
-    --text: #2b2b2b; /* black*/
+    --text: #2b2024; /* black*/
     --grey: #6b6b6b; /*grey*/
+    --breast : #e06d96; /* breast cancer circle */
+    --ovarian: #a63458; /* ovarian circle*/
+    --shared: #8b4c9e; /*overlap*/
 }
 
 /* Whole page */
 body {
     font-family: system-ui, Arial, sans-serif;
-    color: var(--text);
+    color: var(--text); 
     background: #fafafa;
     line-height: 1.6;
     max-width: 900px;
-    margin: 0 auto; 
+    margin: 0 auto;   /* centres page*/
     padding: 0 16px;
 }
 
@@ -23,7 +26,7 @@ header {
     background: var(--main);
     color: white;
     padding: 24px;
-    border-radius: 0 0 12px 12px;
+    border-radius: 0 0 12px 12px;  /* round bottom corners*/
 }
 
 header h1 {
@@ -37,13 +40,18 @@ header p {
 
 /* Sections and headings */
 section{
-    margin-top: 32px;
+    margin-top: 32px;   /* space between sections */
 }
 
 h2{
     color: var(--main);
     border-bottom: 2px solid var(--light);
     padding-bottom: 4px;
+}
+
+h3 {
+    color: var(--main);
+    margin-bottom: 8px;
 }
 
 /* Research question box*/
@@ -54,42 +62,15 @@ h2{
     border-radius: 6px;
 }
 
-/* overview cards*/
-.stats{
-    display: flex; /* placing cards side by side*/
-    gap: 16px;
-    flex-wrap: wrap;
+/* Venn diagram */
+
+#venn {
+    display: block;
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
 }
 
-.stat {
-    flex: 1;
-    min-width: 150px;
-    background: white;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    padding: 16px;
-    text-align: center;
-}
-
-.stat .number {
-    display:block;
-    font-size: 2.5rem;
-    font-weight: bold;
-    color: var(--main);
-}
-
-.stat .label{
-    color:var(--grey);
-}
-
-.stat.shared{
-    background: var(--main);
-}
-
-.stat.shared.number,
-.stat.shared.label {
-    color:white;
-}
 
 /* rules shared by both circles */
 .region {
@@ -101,16 +82,106 @@ h2{
 }
 
 /* color of each circle*/
-#region-breast { fill: #d6609b}
-#region-ovarian {fill: brown}
+#region-breast { fill : var(--breast); }
+#region-ovarian {fill: var(--ovarian); }
+#region-shared {fill: var(--shared); }
 
 /* when mouse is over a circle*/
 .region:hover {
     fill-opacity: 0.75;
 }
 
+/* clicked shape*/
+.region.selected {
+    fill-opacity: 0.9;
+}
+
 /*the titles*/
-.ven-title {
+.venn-title {
     text-anchor: middle;
     font-weight: bold;
+    fill: var(--text);
+}
+
+/* Numbers inisde circle */
+.venn-number {
+    text-anchor: middle;
+    font-size : 34px;
+    font-weight: bold;
+    fill: white;
+    pointer-events: none;
+}
+
+/* Gene Chips */
+.gene-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.gene-chips button {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 999px;
+    padding: 4px 12px ;
+    font-size: 1rem;
+    color: var(--main);
+    cursor: pointer;
+}
+
+.gene-chips button:hover {
+    background: var(--main);
+    color:white;
+}
+
+/* pathway list*/
+#pathway-details ul {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+/* Table ( shared genes) */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+th {
+    background : var(--main);
+    color: white;
+    text-align: left ;
+    padding: 10px;
+}
+td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+
+}
+tody tr:nth-child(even) {
+    background: var(--light);
+}
+tbody tr:hover {
+    background: #ecd5e2;
+}
+
+/* 10. Small things  */
+.status {
+    color: var(--grey);
+    font-style: italic;
+}
+
+.hint {
+    text-align: center;
+    color: var(--grey);
+    font-size: 0.9rem;
+}
+
+a {
+    color: var(--main);
+}
+
+footer {
+    margin: 48px 0 24px;
+    color: var(--grey);
+    font-size: 0.9rem;
+    text-align: center;
 }

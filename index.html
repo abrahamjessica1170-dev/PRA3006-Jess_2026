@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="en"
+<html lang="en">
 
 <head>
     <meta charset= "UFT-8">
     <meta name = "viewport" content="width, initial-scale=0-1">
     <title>Breast and Ovarian cancer: Shared genes</title>
     <link rel="stylesheet" href="style.css">
+    
 
 </head> 
 
@@ -16,29 +17,31 @@
     </header>
 
     <section>
-        <div class="question ">
+        <div class="question">
             <strong>Research question:</strong>Which genes and biological pathways are
             shared between breast cancer and ovarian cancer, and which are unique to each?
         </div>
     </section>
 
+    <!--Venn diagram-->
     <section>
-        <h2>Overview</h2>
-        <div class ="stats">
-            <div class= "stat">
-                <span class="number">37</span>
-                <span class="label">genes only in breast cancer </span>
-            </div>
-            <div class="stat shared">
-                <span class="number">6</span>
-                <span class ="label">genes shared by both</span>
-            </div>
-            <div class="stat">
-                <span class="number">14</span>
-                <span class="label">genes only in ovarian cancer</span>
-            </div>
-        </div>
-    </section>
+        <h2>Which genes are shared? </h2>
+        <p id = "venn-status" class="status">Loading genes from Wikidata</p>
+        <svg id="venn" viewBox="0 0 520 310">
+            <circle id="region-breast" class="region" cx="200" cy="165" r="120" ></circle>
+            <circle id="region-ovarian" class="region" cx="320" cy="165" r="120" ></circle>
+            <path id="region-shared" class="region"
+                    d="M 260 61.08 A 120 120 0 0 1 260 268.92 A 120 120 0 0 1 260 61.08 Z"></path>
+            <!--title above circles -->
+            <text id="count-breast" x="140" y="177" class="venn-number">...</text>
+            <text id="count-shared" x="260" y="177" class="venn-number">...</text>
+            <text id="count-ovarian" x="360" y="177" class="venn-number" >...</text>
+
+        </svg>
+
+        <p class="hint">Click a part of the diagram to see its genes.</p>
+        <div id="venn-details"></div>
+       
 
     <section>
         <h2>Genes shared by both cancers</h2>
@@ -49,37 +52,19 @@
              </thead>
              <tbody id="gene-table-body"></tbody>
         </table>
-    </section>
-
-    <section>
-        <h2>Which genes are shared?</h2>
-        <p id="venn-status" class="status">Loading genes from Wikidata...</p>
-        <svg id="venn" viewBox="0 0 520 310">
-            <!--Left circle: breast cancer-->
-            <circle id="region-breast" class="region" cx="200" cy="165" r="120"
-                    fill="hotpink" fill-opacity="0.5"></circle>
-                
-            <!--right circle: ovarian cancer-->
-            <circle id="region-ovarian" class="region" cx="320" cy="165" r="120"
-                    fill="steelblue" fill-opacity="0.5"></circle>
-            
-            <!--title above circle-->
-            <text x="150" y="30" class="venn-title">Breast cancer</text>
-            <text x="370" y="30" class="venn-title">Ovarian cancer</text>
-        </svg>
-    </section>
+    </section> 
 
 
-    <section>
-        <h2>Pathways containing at least 2 shared genes</h2>
-        <p id="pathway-status" class="status">Loading pathways...</p>
-        <table>
-            <thead>
-                <tr><th>Pathway</th><th>Shared genes</th><th>Genes</th></tr>
-            </thead>
-            <tbody id="pathway-table-body"></tbody>
-        </table>
-    </section>
+<!---Pathway of one gene-->
+<section>
+    <h2>Which pathway is a gene part of? </h2>
+    <p class="hint">Click a gene in the Venn diagram above to see its pathways.</p>
+
+    <!-- the pathways of the clicked gene appears here-->
+     <div id="pathway-details"></div>
+</section>
+
+
 
     <footer>
         Data:wikidata (query.wikidata.org) Jessica Abraham 2026
