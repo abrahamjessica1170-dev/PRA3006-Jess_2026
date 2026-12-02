@@ -14,7 +14,7 @@ const endpoint = "https://query.wikidata.org/sparql";
 // Venn diagram: all human genes linked to the breast cancer group
 const breastGenesQuery = `
 SELECT DISTINCT ?gene ?geneLabel WHERE {
-  VALUES ?name { "breast cancer"@en "breast carcinoma"@en }
+  VALUES ?name { "breast cancer"@en "breast carcinoma"@en}
   ?disease rdfs:label ?name .
   { ?disease wdt:P2293 ?gene } UNION { ?gene wdt:P2293 ?disease }
   ?gene wdt:P703 wd:Q15978631 .
@@ -67,8 +67,6 @@ async function runQuery(sparql) {
 // ============================================================
 
 // ---------- Venn: turn result rows into a Map (gene ID -> gene name) ----------
-// A Map is like a Python dictionary. We use the Wikidata ID as the key
-// because IDs are unique (names might not be).
 function rowsToGeneMap(rows) {
   const genes = new Map();
 
@@ -213,7 +211,7 @@ function selectRegion(regionId, title, genes) {
     region.classList.remove("selected");
   }
 
-  // 2. highlight the chosen shape (CSS rule .region.selected makes it darker)
+  // 2. highlight the chosen shape
   document.getElementById(regionId).classList.add("selected");
 
   // 3. show its genes underneath
@@ -250,8 +248,7 @@ async function loadVenn() {
     const ovarian = rowsToGeneMap(ovarianRows);
     const groups  = compareGenes(breast, ovarian);
 
-    // 3. DRAW the Venn diagram with D3 (must happen BEFORE makeClickable,
-    //    because a shape can only be made clickable once it exists)
+    // 3. DRAW the Venn diagram with D3 
     drawVenn(groups);
 
     status.textContent = breast.size + " breast cancer genes and " +
@@ -282,7 +279,7 @@ async function showPathways(gene) {
   const box = document.getElementById("pathway-details");
   box.innerHTML = "";                          // remove the previous gene's pathways
 
-  // heading first, so the user sees something while Wikidata answers
+  // heading first 
   const heading = document.createElement("h3");
   heading.textContent = "Loading pathways for " + gene.name + "...";
   box.appendChild(heading);
@@ -324,7 +321,5 @@ async function showPathways(gene) {
 }
 
 
-// ============================================================
-// START
-// ============================================================
+
 loadVenn();
